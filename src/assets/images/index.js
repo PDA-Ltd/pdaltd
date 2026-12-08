@@ -247,6 +247,7 @@ import fow from "./fow.jpg";
 import bdi from "./bdi.jpg";
 import kswa from "./8kswa.jpg";
 import ksw9 from "./9ksw.jpeg";
+import ksw9group from "./9thKSW-group-photo.jpeg";
 import kswb from "./8kswb.jpg";
 import etg from "./etg.jpg";
 import flexcorp from "./Flexcorp.jpg";
@@ -503,6 +504,7 @@ export {
   bdi,
   kswa,
   ksw9,
+  ksw9group,
   kswb,
   etg,
   flexcorp,
