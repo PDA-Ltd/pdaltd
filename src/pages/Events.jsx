@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { FaCalendarAlt, FaClock, FaMapMarkerAlt, FaExternalLinkAlt, FaShieldAlt, FaUsers, FaLaptop } from "react-icons/fa";
 import { useTranslation } from "../hooks/useTranslation";
-import { webinar, ksw9 } from "../assets/images";
+import { webinar, ksw9, kswa } from "../assets/images";
 
 // Set to true to hide the page again (blurs the content and overlays it).
 // If you do, also comment out the Events entries in Menu.jsx and constants/index.js navLinks.
@@ -12,8 +12,12 @@ const Events = () => {
   const { t, language } = useTranslation();
   const fr = language === "fr";
 
-  // Upcoming events data
-  const upcomingEvents = [
+  // Upcoming events data — add the next event here and it becomes the featured
+  // card. While this is empty the page shows the "no upcoming events" state.
+  const upcomingEvents = [];
+
+  // Events that have already taken place, most recent first.
+  const pastEvents = [
     {
       id: 2,
       title: fr
@@ -30,7 +34,8 @@ const Events = () => {
         ? "Accueil dès 9h30 ; programme de 10h00 à 15h30"
         : "Registration from 9:30 AM; programme 10:00 AM – 3:30 PM",
       location: "British Council, Accra",
-      registrationUrl: "https://bit.ly/PDAksw9",
+      // Registration is closed now the workshop has been held; the concept note
+      // stays because it remains the record of the programme and sessions.
       conceptNoteUrl:
         "/assets/documents/9th-Knowledge-Sharing-Workshop-on-Child-Protection-Concept-Note.pdf",
       image: ksw9,
@@ -49,12 +54,7 @@ const Events = () => {
             "Format: presentations, a short documentary, facilitated roundtable group work, a panel discussion and exhibition stands.",
           ],
       category: fr ? "Protection de l’enfance" : "Child Protection",
-      featured: true,
     },
-  ];
-
-  // Events that have already taken place.
-  const pastEvents = [
     {
       id: 1,
       title: fr
@@ -147,7 +147,7 @@ const Events = () => {
           {event.sessions?.length > 0 && (
             <div className="mb-6">
               <p className="font-semibold text-gray-800 text-sm md:text-base mb-3">
-                {t("events.sessionsTitle")}
+                {isPast ? t("events.sessionsTitlePast") : t("events.sessionsTitle")}
               </p>
               <ul className="space-y-2">
                 {event.sessions.map((session, i) => (
@@ -191,13 +191,16 @@ const Events = () => {
             </motion.a>
           )}
 
-          {/* Secondary link — concept note, agenda, recording */}
-          {!isPast && event.conceptNoteUrl && (
+          {/* Secondary link — concept note, agenda, recording. Kept for past
+              events too: registration dies with the event, the document doesn't. */}
+          {event.conceptNoteUrl && (
             <a
               href={event.conceptNoteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 w-full border-2 border-orange text-orange font-semibold py-3 px-6 rounded-lg text-center hover:bg-orange/5 transition-all duration-300 flex items-center justify-center gap-3"
+              className={`${
+                isPast ? "" : "mt-3"
+              } w-full border-2 border-orange text-orange font-semibold py-3 px-6 rounded-lg text-center hover:bg-orange/5 transition-all duration-300 flex items-center justify-center gap-3`}
             >
               <span>{t("events.conceptNote")}</span>
               <FaExternalLinkAlt className="text-xs" />
@@ -224,9 +227,11 @@ const Events = () => {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
       >
+        {/* Neutral header image — a photo from the workshop series rather than
+            any one event's poster, so it doesn't date as events come and go. */}
         <img
-          src={ksw9}
-          className="w-full h-[300px] sm:h-[350px] md:h-[450px] lg:h-[500px] object-cover object-top"
+          src={kswa}
+          className="w-full h-[300px] sm:h-[350px] md:h-[450px] lg:h-[500px] object-cover object-center"
           alt={t("nav.events")}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />

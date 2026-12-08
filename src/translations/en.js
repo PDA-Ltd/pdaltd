@@ -713,6 +713,7 @@ export const en = {
     register: "REGISTER TO JOIN",
     conceptNote: "Read the concept note",
     sessionsTitle: "What we will be discussing",
+    sessionsTitlePast: "What was discussed",
     eventEnded: "This event has ended",
     noUpcoming: "No Upcoming Events",
     noUpcomingMessage: "Check back soon for upcoming events and webinars.",
