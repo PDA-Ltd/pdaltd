@@ -317,7 +317,7 @@ export const en = {
     noReportsFound: "No reports found matching your filters.",
     downloadPDF: "Download PDF",
     viewArchives: "View Archive Publications",
-    featuredDescription: "An independent, evidence-based evaluation of the Global Plastic Action Partnership (GPAP), assessing its relevance, effectiveness, efficiency, equity, impact and sustainability. PDA served as the in-country survey partner for Ghana, contributing case study research and data collection with informal waste pickers in the Greater Accra region.",
+    featuredDescription: "A study of how illegal mining is eroding child protection in Ghana's cocoa belt. Drawing on survey data, field interviews, a documentary and a stakeholder engagement workshop in galamsey-affected communities, the report examines children's exposure to mining and its effects on their health, education, safety and psychosocial wellbeing, and sets out what is needed to strengthen protection systems.",
     reportTypes: {
       "PDA Report / Concept Note": "PDA Report / Concept Note",
       "PDA Publication": "PDA Publication",

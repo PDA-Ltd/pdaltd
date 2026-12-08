@@ -317,7 +317,7 @@ export const fr = {
     noReportsFound: "Aucun rapport trouvé correspondant à vos filtres.",
     downloadPDF: "Télécharger PDF",
     viewArchives: "Voir les Publications d'Archives",
-    featuredDescription: "Une évaluation indépendante et fondée sur des données probantes du Partenariat mondial pour l'action sur le plastique (GPAP), portant sur sa pertinence, son efficacité, son efficience, son équité, son impact et sa durabilité. Le PDA a été le partenaire d'enquête national pour le Ghana, contribuant à l'étude de cas et à la collecte de données auprès des ramasseurs de déchets informels de la région du Grand Accra.",
+    featuredDescription: "Une étude sur la façon dont l’orpaillage illégal érode la protection de l’enfance dans la ceinture cacaoyère du Ghana. S’appuyant sur des données d’enquête, des entretiens de terrain, un documentaire et un atelier de concertation avec les parties prenantes dans les communautés touchées par le galamsey, le rapport examine l’exposition des enfants à l’exploitation minière et ses effets sur leur santé, leur éducation, leur sécurité et leur bien-être psychosocial, et expose ce qui est nécessaire pour renforcer les systèmes de protection.",
     reportTypes: {
       "PDA Report / Concept Note": "Rapport PDA / Note Conceptuelle",
       "PDA Publication": "Publication PDA",

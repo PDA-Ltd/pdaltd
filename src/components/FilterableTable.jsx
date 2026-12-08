@@ -6,6 +6,14 @@ import { useTranslation } from "../hooks/useTranslation";
 const reports = [
   // 2026 Publications
   {
+    date: "November 2026",
+    title: "The State of Child Protection in Galamsey-Endemic Communities: Illegal Mining and the Erosion of Child Protection in Ghana's Cocoa Belt",
+    type: "PDA Publication",
+    topic: "Child Protection",
+    downloadUrl: "/assets/documents/The-State-of-Child-Protection-in-Galamsey-Endemic-Communities.pdf",
+    fileName: "The-State-of-Child-Protection-in-Galamsey-Endemic-Communities.pdf",
+  },
+  {
     date: "May 2026",
     title: "Global Plastic Action Partnership (GPAP) Evaluation - Final Report",
     type: "PDA Report / Concept Note",

@@ -235,6 +235,7 @@ import webinar from "./webinar.jpg"
 import absa from "./absa.jpg";
 import gcled from "./GCLED.jpg";
 import gpap from "./gpap.jpg";
+import galamseyReport from "./galamsey-report.jpg";
 import gnsp from "./gnsp.png";
 import rep from "./rep.jpg";
 import happy from "./happy.jpg";
@@ -492,6 +493,7 @@ export {
   absa,
   gcled,
   gpap,
+  galamseyReport,
   gnsp,
   rep,
   happy,
