@@ -31,6 +31,7 @@ fow,
 bdi,
 kswa,
 kswb,
+ksw9group,
 etg,
 image2
 } from "../assets/images";
@@ -38,6 +39,12 @@ image2
 const Photos = () => {
   const { t } = useTranslation();
   const albums = [
+    {
+      url: "https://photos.app.goo.gl/uEj8ChiW4c7tvfAt8",
+      img: ksw9group,
+      title: "9th Knowledge Sharing Workshop-Accra",
+      count: 35,
+    },
     {
       url: "https://photos.app.goo.gl/XF1mZjagnw3KD5LK7",
       img: dpc,
