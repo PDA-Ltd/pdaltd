@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { pic, micro, vid } from "../assets/icons";
 import { galamseyReport, glasses, indigenous, realimpact, education, march26quarter } from "../assets/images";
@@ -9,9 +10,50 @@ import NewsletterForm from "../components/NewsletterForm";
 import { FaMicrophone, FaImage, FaVideo, FaDownload } from "react-icons/fa";
 import { useTranslation } from "../hooks/useTranslation";
 
+const TAB_KEYS = ["publications", "newsletters"];
+const DEFAULT_TAB = "publications";
+
 const Publications = () => {
   const { t } = useTranslation();
-  const [activeTab, setActiveTab] = useState("publications");
+
+  // `?tab=newsletters` opens the page straight on the Newsletters tab, so the
+  // section can be linked to directly from a newsletter, an email or a post.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedTab = searchParams.get("tab");
+  const [activeTab, setActiveTab] = useState(() =>
+    TAB_KEYS.includes(requestedTab) ? requestedTab : DEFAULT_TAB
+  );
+  const tabsRef = useRef(null);
+
+  // Keep the tab in step with the URL when the visitor navigates back or
+  // forward, or follows another link to the page while already on it.
+  useEffect(() => {
+    setActiveTab(TAB_KEYS.includes(requestedTab) ? requestedTab : DEFAULT_TAB);
+  }, [requestedTab]);
+
+  // A direct link should land on the tabs rather than the hero image, so the
+  // newsletters are on screen the moment the page opens.
+  useEffect(() => {
+    if (!TAB_KEYS.includes(requestedTab) || requestedTab === DEFAULT_TAB) return undefined;
+    const timer = window.setTimeout(() => {
+      tabsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 150);
+    return () => window.clearTimeout(timer);
+    // Runs once per page load; later tab clicks should not yank the page about.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleTabChange = (key) => {
+    setActiveTab(key);
+    const next = new URLSearchParams(searchParams);
+    if (key === DEFAULT_TAB) {
+      next.delete("tab");
+    } else {
+      next.set("tab", key);
+    }
+    setSearchParams(next, { replace: true });
+  };
+
   const newsletterItems = [
     {
       title: "Building Resilience, Together",
@@ -77,7 +119,9 @@ const Publications = () => {
 
       {/* Tabs */}
       <motion.div
-        className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 mb-8"
+        ref={tabsRef}
+        id="newsletters"
+        className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 mb-8 scroll-mt-24"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -90,7 +134,7 @@ const Publications = () => {
           ].map((tab) => (
             <motion.button
               key={tab.key}
-              onClick={() => setActiveTab(tab.key)}
+              onClick={() => handleTabChange(tab.key)}
               className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
                 activeTab === tab.key
                   ? "bg-orange text-white shadow-lg"
