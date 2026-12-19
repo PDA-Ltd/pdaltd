@@ -588,6 +588,16 @@ export const en = {
     recordingLink: "Access the full recording of the session here",
     photoGallery: "Photo Gallery",
   },
+  // Seasonal office-closure notice. Dates are written out in full here rather
+  // than built from the data, so each language can use its own date format.
+  holidayNotice: {
+    regionLabel: "Holiday closure notice",
+    greeting: "Happy Holiday Season",
+    closedLabel: "Our offices will be closed",
+    dates: "Friday 18 December 2026 – Monday 11 January 2027",
+    reopen: "We reopen on Monday 11 January 2027",
+    dismiss: "Dismiss this notice",
+  },
   // Mailing List Popup
   mailingListPopup: {
     badge: "Stay Updated",

@@ -34,6 +34,7 @@ import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 import { useTranslation } from "../hooks/useTranslation";
 import { image2, education, de, newhero4 } from "../assets/images";
+import { HolidaySlide, isHolidayNoticeActive } from "../components/HolidayNotice";
 
 const heroImages = [
   { src: image2, focusClass: "object-top" },
@@ -48,12 +49,21 @@ const Hero = () => {
   const { t } = useTranslation();
   const [activeSlide, setActiveSlide] = useState(0);
 
+  // The seasonal slide leads the carousel while the closure period runs, then
+  // drops out of the rotation on its own. It carries its own wording, so the
+  // hero's standing description and button step aside while it is showing.
+  const slides = isHolidayNoticeActive()
+    ? [{ holiday: true }, ...heroImages]
+    : heroImages;
+  const current = slides[activeSlide] || slides[0];
+  const showingHoliday = Boolean(current.holiday);
+
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % heroImages.length);
+      setActiveSlide((prev) => (prev + 1) % slides.length);
     }, SLIDE_DURATION);
     return () => clearInterval(interval);
-  }, []);
+  }, [slides.length]);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -85,22 +95,35 @@ const Hero = () => {
     >
       <div className="absolute inset-0 -z-10">
         <AnimatePresence mode="sync">
-          <motion.img
+          <motion.div
             key={activeSlide}
-            src={heroImages[activeSlide].src}
-            alt=""
-            className={`absolute inset-0 w-full h-full object-cover ${heroImages[activeSlide].focusClass}`}
+            className="absolute inset-0 w-full h-full"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 1.2, ease: "easeInOut" }}
-          />
+          >
+            {showingHoliday ? (
+              <HolidaySlide />
+            ) : (
+              <img
+                src={current.src}
+                alt=""
+                className={`absolute inset-0 w-full h-full object-cover ${current.focusClass}`}
+              />
+            )}
+          </motion.div>
         </AnimatePresence>
       </div>
-      <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-transparent -z-10"></div>
+      {/* The darkening wash exists to keep the hero copy legible over a
+          photograph. The seasonal slide has no copy over it, and the wash would
+          only mute the artwork, so it sits out that slide. */}
+      {!showingHoliday && (
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-transparent -z-10"></div>
+      )}
 
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-2">
-        {heroImages.map((_, index) => (
+        {slides.map((_, index) => (
           <button
             key={index}
             type="button"
@@ -113,6 +136,10 @@ const Hero = () => {
         ))}
       </div>
       
+      {/* The seasonal slide carries its own wording, so the standing hero copy
+          is taken out of the DOM rather than just faded — framer-motion sets
+          opacity inline here, which would override a class. */}
+      {!showingHoliday && (
       <motion.div
         className="flex flex-col items-center justify-end h-full p-4 pb-8 sm:pb-10 md:pb-12 relative z-10 text-center"
         variants={containerVariants}
@@ -138,6 +165,7 @@ const Hero = () => {
           </motion.div>
         </div>
       </motion.div>
+      )}
     </section>
   );
 };

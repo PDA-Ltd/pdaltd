@@ -31,6 +31,7 @@ import "slick-carousel/slick/slick-theme.css";
 import ScrollToTop from "./components/ScrollToTop";
 import CookieConsent from "./components/CookieConsent";
 import MailingListPopup from "./components/MailingListPopup";
+import HolidayNoticeBar from "./components/HolidayNotice";
 
 
 const App = () => {
@@ -160,6 +161,8 @@ const App = () => {
         isOpen={showMailingListPopup}
         onClose={closeMailingListPopup}
       />
+      {/* Seasonal closure notice. Shows and hides itself on its own dates. */}
+      <HolidayNoticeBar />
     </main>
   );
 };

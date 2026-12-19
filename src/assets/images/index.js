@@ -23,6 +23,7 @@ import kofiAcheampongVsla from "./kofi_acheampong_VSLA.png";
 import brace from "./brace.png";
 import akosuaLarryVsla from "./Akosua_Larry_VSLA.jpeg";
 import yaaAkomiaPoultry from "./Yaa_Akomia_Poultry.jpg";
+import holidaySeason2026 from "./holiday_season_2026.jpg";
 import cddIAmAware from "./cdd_i_am_aware_evaluation.jpg";
 import beyondBeansNeedsAssessment from "./beyond_beans_needs_assessment.jpg";
 import quipEndlineGhanaDrc from "./quip_endline_ghana_drc.png";
@@ -539,6 +540,7 @@ export {
   brace,
   akosuaLarryVsla,
   yaaAkomiaPoultry,
+  holidaySeason2026,
   cddIAmAware,
   beyondBeansNeedsAssessment,
   quipEndlineGhanaDrc,

@@ -588,6 +588,16 @@ export const fr = {
     recordingLink: "Accéder à l’enregistrement complet de la session ici",
     photoGallery: "Galerie photo",
   },
+  // Avis de fermeture pour les fêtes. Les dates sont écrites en toutes lettres
+  // ici afin que chaque langue garde son propre format de date.
+  holidayNotice: {
+    regionLabel: "Avis de fermeture pour les fêtes",
+    greeting: "Joyeuses fêtes de fin d’année",
+    closedLabel: "Nos bureaux seront fermés du",
+    dates: "vendredi 18 décembre 2026 au lundi 11 janvier 2027",
+    reopen: "Nous rouvrons le lundi 11 janvier 2027",
+    dismiss: "Fermer cet avis",
+  },
   // Mailing List Popup
   mailingListPopup: {
     badge: "Restez Informé",

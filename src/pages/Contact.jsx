@@ -4,6 +4,7 @@ import { contactimage, communication } from "../assets/images";
 import { FaMapMarkerAlt, FaPhone, FaEnvelope, FaFax, FaDownload } from "react-icons/fa";
 import Button from "../components/Button";
 import ContactOfficesMap, { contactOfficeLocations } from "../components/ContactOfficesMap";
+import { HolidayBanner } from "../components/HolidayNotice";
 import { useTranslation } from "../hooks/useTranslation";
 
 const Contact = () => {
@@ -145,6 +146,12 @@ const Contact = () => {
           </motion.h3>
         </div>
       </motion.div>
+
+      {/* Anyone on this page is trying to reach us, so the closure notice
+          matters here more than anywhere else on the site. */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        <HolidayBanner />
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
